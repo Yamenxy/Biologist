@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الواجب - د/عبد العظيم عادل</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Poppins:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>if(!localStorage.getItem('loggedInUser'))window.location.replace('register.html');</script>
+</head>
+<body>
+  <div id="loader">
+    <div class="loader-content">
+      <div class="atom-loader"><div class="electron"></div><div class="electron"></div><div class="electron"></div><div class="nucleus"></div></div>
+      <p data-en="Loading..." data-ar="جاري التحميل...">Loading...</p>
+    </div>
+  </div>
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo"><i class="fas fa-dna"></i><span data-en="Dr. Abdelazim Adel" data-ar="د/عبد العظيم عادل">د/عبد العظيم عادل</span></a>
+      <div style="margin-left:12px; font-weight:700; direction:rtl; color:var(--primary);">الواجب</div>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link" data-en="Home" data-ar="الرئيسية">Home</a>
+        <a href="" class="nav-link" data-en="Board Photos" data-ar="صور السبورة">Board Photos</a>
+        <span class="nav-auth" id="navAuth"></span>
+      </div>
+      <div class="nav-actions">
+        <button class="lang-toggle" id="langToggle" onclick="toggleLanguage()"><i class="fas fa-globe"></i><span id="langText">عربي</span></button>
+        <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div>
+      <h1 data-en="Homework Links" data-ar="روابط الواجب">Homework Links</h1>
+      <p data-en="Use one direct link for the Drive folder and one direct link for the YouTube channel. Students can open the required content without going through separate lecture pages." data-ar="استخدم رابطًا مباشرًا واحدًا للمجلد على الدرايف ورابطًا مباشرًا واحدًا لقناة اليوتيوب. يستطيع الطلاب فتح المحتوى المطلوب دون المرور بصفحات محاضرات منفصلة.">Use one direct link for the Drive folder and one direct link for the YouTube channel.</p>
+    </div>
+  </div>
+
+  <section class="content-section">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="youtube-card">
+          <div class="channel-icon"><i class="fab fa-google-drive"></i></div>
+          <h3 data-en="Drive Homework Folder" data-ar="مجلد الواجب على الدرايف">Drive Homework Folder</h3>
+          <p data-en="Put the main Drive folder for all homework here. Students will open it directly from this page." data-ar="ضع مجلد الدرايف الرئيسي الخاص بالواجب هنا. سيذهب الطلاب مباشرة إليه من هذه الصفحة.">Put the main Drive folder for all homework here.</p>
+          <div class="board-meta" style="margin-top:18px;">
+            <span class="contact-chip"><i class="fab fa-google-drive"></i><span data-en="Drive Link" data-ar="رابط الدرايف">Drive Link</span></span>
+            <a href="https://drive.google.com/" class="channel-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-google-drive"></i><span data-en="Open Drive" data-ar="فتح الدرايف">Open Drive</span></a>
+          </div>
+        </div>
+
+        <div class="youtube-card">
+          <div class="channel-icon"><i class="fab fa-youtube"></i></div>
+          <h3 data-en="YouTube Homework Channel" data-ar="قناة الواجب على اليوتيوب">YouTube Homework Channel</h3>
+          <p data-en="Put the teacher's YouTube channel or playlist here so students can open all lessons with one click." data-ar="ضع رابط قناة الدروس أو قائمة التشغيل الخاصة بالدكتور هنا، حتى يفتح الطلاب كل المحاضرات بنقرة واحدة.">Put the teacher's YouTube channel or playlist here.</p>
+          <div class="board-meta" style="margin-top:18px;">
+            <span class="contact-chip"><i class="fab fa-youtube"></i><span data-en="YouTube Link" data-ar="رابط يوتيوب">YouTube Link</span></span>
+            <a href="https://www.youtube.com/" class="channel-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i><span data-en="Open YouTube" data-ar="فتح اليوتيوب">Open YouTube</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3><i class="fas fa-dna"></i> <span data-en="Dr. Abdelazim Adel" data-ar="د/عبد العظيم عادل">د/عبد العظيم عادل</span></h3>
+          <p data-en="Biology Teacher - Homework videos and revision links" data-ar="مدرس أحياء - فيديوهات الواجب وروابط المراجعة">Biology Teacher - Homework videos and revision links</p>
+        </div>
+        <div class="footer-links">
+          <a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a>
+          <a href="sections.html" data-en="Board Photos" data-ar="صور السبورة">Board Photos</a>
+        </div>
+        <div class="footer-social">
+          <a href="https://wa.me/201101648211" class="social-link whatsapp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://www.facebook.com/share/g/17wSbyiWJJ/" class="social-link facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 د/عبد العظيم عادل. <span data-en="All rights reserved." data-ar="جميع الحقوق محفوظة.">All rights reserved.</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

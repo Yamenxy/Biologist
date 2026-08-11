@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صور السبورة - د/عبد العظيم عادل</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Poppins:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>if(!localStorage.getItem('loggedInUser'))window.location.replace('register.html');</script>
+</head>
+<body>
+  <div id="loader">
+    <div class="loader-content">
+      <div class="atom-loader"><div class="electron"></div><div class="electron"></div><div class="electron"></div><div class="nucleus"></div></div>
+      <p data-en="Loading..." data-ar="جاري التحميل...">Loading...</p>
+    </div>
+  </div>
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo"><i class="fas fa-dna"></i><span data-en="Dr. Abdelazim Adel" data-ar="د/عبد العظيم عادل">د/عبد العظيم عادل</span></a>
+      <div style="margin-left:12px; font-weight:700; direction:rtl; color:var(--primary);">صور السبورة</div>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link" data-en="Home" data-ar="الرئيسية">Home</a>
+        <a href="homework.html" class="nav-link" data-en="Homework" data-ar="الواجب">Homework</a>
+        <span class="nav-auth" id="navAuth"></span>
+      </div>
+      <div class="nav-actions">
+        <button class="lang-toggle" id="langToggle" onclick="toggleLanguage()"><i class="fas fa-globe"></i><span id="langText">عربي</span></button>
+        <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div>
+      <h1 data-en="Board Photos" data-ar="صور السبورة">Board Photos</h1>
+      <p data-en="Place each Drive link inside the cards below so students can open the board photos for every lesson." data-ar="ضع روابط الدرايف داخل البطاقات بالأسفل حتى يتمكن الطلاب من فتح صور السبورة لكل درس.">Place each Drive link inside the cards below.</p>
+    </div>
+  </div>
+
+  <section class="content-section">
+    <div class="container">
+      <div class="info-banner" style="margin-bottom:28px;">
+        <div>
+          <strong data-en="Edit the links" data-ar="عدّل الروابط">Edit the links</strong>
+          <span data-en="Replace the # on each card with the Google Drive URL for the matching lesson." data-ar="استبدل علامة # في كل بطاقة برابط الدرايف الخاص بالدرس المناسب.">Replace the # on each card with the Google Drive URL for the matching lesson.</span>
+        </div>
+      </div>
+
+      <div class="board-grid">
+        <div class="board-card">
+          <div class="board-preview"><i class="fas fa-chalkboard"></i><span data-en="Board Photo 1" data-ar="صورة السبورة 1">Board Photo 1</span><small data-en="Add the first lesson image" data-ar="أضف صورة الدرس الأول">Add the first lesson image</small></div>
+          <h3 data-en="Lesson 1" data-ar="الدرس الأول">Lesson 1</h3>
+          <p data-en="A direct Drive link for the first chalkboard photo set." data-ar="رابط درايف مباشر لمجموعة صور السبورة للدرس الأول.">A direct Drive link for the first chalkboard photo set.</p>
+          <div class="board-meta">
+            <span class="contact-chip"><i class="fas fa-link"></i><span data-en="Drive Link" data-ar="رابط الدرايف">Drive Link</span></span>
+            <a href="#" class="board-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-google-drive"></i><span data-en="Open" data-ar="فتح">Open</span></a>
+          </div>
+        </div>
+
+        <div class="board-card">
+          <div class="board-preview"><i class="fas fa-vial"></i><span data-en="Board Photo 2" data-ar="صورة السبورة 2">Board Photo 2</span><small data-en="Add the second lesson image" data-ar="أضف صورة الدرس الثاني">Add the second lesson image</small></div>
+          <h3 data-en="Lesson 2" data-ar="الدرس الثاني">Lesson 2</h3>
+          <p data-en="Use this card for the next Drive folder or file." data-ar="استخدم هذه البطاقة للمجلد أو الملف التالي على الدرايف.">Use this card for the next Drive folder or file.</p>
+          <div class="board-meta">
+            <span class="contact-chip"><i class="fas fa-link"></i><span data-en="Drive Link" data-ar="رابط الدرايف">Drive Link</span></span>
+            <a href="#" class="board-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-google-drive"></i><span data-en="Open" data-ar="فتح">Open</span></a>
+          </div>
+        </div>
+
+        <div class="board-card">
+          <div class="board-preview"><i class="fas fa-dna"></i><span data-en="Board Photo 3" data-ar="صورة السبورة 3">Board Photo 3</span><small data-en="Add the third lesson image" data-ar="أضف صورة الدرس الثالث">Add the third lesson image</small></div>
+          <h3 data-en="Lesson 3" data-ar="الدرس الثالث">Lesson 3</h3>
+          <p data-en="Use one card per lecture to keep the material organized and easy to access." data-ar="استخدم بطاقة لكل محاضرة حتى يكون المحتوى منظمًا وسهل الوصول.">Use one card per lecture to keep the material organized.</p>
+          <div class="board-meta">
+            <span class="contact-chip"><i class="fas fa-link"></i><span data-en="Drive Link" data-ar="رابط الدرايف">Drive Link</span></span>
+            <a href="#" class="board-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-google-drive"></i><span data-en="Open" data-ar="فتح">Open</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3><i class="fas fa-dna"></i> <span data-en="Dr. Abdelazim Adel" data-ar="د/عبد العظيم عادل">د/عبد العظيم عادل</span></h3>
+          <p data-en="Biology Teacher - Board photos and direct support" data-ar="مدرس أحياء - صور السبورة ودعم مباشر">Biology Teacher - Board photos and direct support</p>
+        </div>
+        <div class="footer-links">
+          <a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a>
+          <a href="homework.html" data-en="Homework" data-ar="الواجب">Homework</a>
+        </div>
+        <div class="footer-social">
+          <a href="https://wa.me/201101648211" class="social-link whatsapp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://www.facebook.com/share/g/17wSbyiWJJ/" class="social-link facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 د/عبد العظيم عادل. <span data-en="All rights reserved." data-ar="جميع الحقوق محفوظة.">All rights reserved.</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

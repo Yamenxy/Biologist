@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>د/عبد العظيم عادل - Biology Teacher</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Poppins:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script>if(!localStorage.getItem('loggedInUser'))window.location.replace('register.html');</script>
+</head>
+<body>
+  <!-- Loader -->
+  <div id="loader">
+    <div class="loader-content">
+      <div class="atom-loader">
+        <div class="electron"></div>
+        <div class="electron"></div>
+        <div class="electron"></div>
+        <div class="nucleus"></div>
+      </div>
+      <p data-en="Loading..." data-ar="جاري التحميل...">Loading...</p>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <i class="fas fa-atom"></i>
+        <span data-en="Dr. Abdelazim Adel" data-ar="د/عبد العظيم عادل">د/عبد العظيم عادل</span>
+      </a>
+      <div style="margin-left:12px; font-weight:700; direction:rtl; color:var(--primary);">المرحلة الثانوية</div>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link active" data-en="Home" data-ar="الرئيسية">Home</a>
+        <a href="#about" class="nav-link" data-en="About" data-ar="من نحن">About</a>
+        <!-- <a href="#team" class="nav-link" data-en="Team" data-ar="الفريق">Team</a> -->
+        <span class="nav-auth" id="navAuth"></span>
+        <!-- <a href="homework.html" class="nav-link nav-btn" data-en="Homework" data-ar="الواجب">
+          <i class="fas fa-book-open"></i> <span data-en="Homework" data-ar="الواجب">Homework</span>
+        </a> -->
+        <!-- <a href="sections.html" class="nav-link nav-btn btn-secondary" data-en="Sections" data-ar="الحصص">
+          <i class="fas fa-play-circle"></i> <span data-en="Sections" data-ar="الحصص">Sections</span>
+        </a> -->
+      </div>
+      <div class="nav-actions">
+        <button class="lang-toggle" id="langToggle" onclick="toggleLanguage()">
+          <i class="fas fa-globe"></i>
+          <span id="langText">عربي</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-badge animate__animated animate__fadeInUp">
+        <i class="fas fa-dna"></i>
+        <span data-en="Modern Biology Classes" data-ar="حصص أحياء حديثة">Modern Biology Classes</span>
+      </div>
+      <h1 class="hero-title animate__animated animate__fadeInUp">
+        <span data-en="Learn Biology" data-ar="تعلم الأحياء">تعلم الأحياء</span>
+        <span class="gradient-text" data-en="with" data-ar="مع">with</span>
+        <span data-en="Dr. Abdelazim Adel" data-ar="د/عبد العظيم عادل">د/عبد العظيم عادل</span>
+      </h1>
+      <p class="hero-subtitle animate__animated animate__fadeInUp" data-en="Clear explanations, chalkboard photos, and YouTube homework in one place. Follow the class updates on WhatsApp and Facebook." data-ar="شرح مبسط، صور السبورة، وواجبات اليوتيوب في مكان واحد. تابع التحديثات على واتساب وفيسبوك.">
+        Clear explanations, chalkboard photos, and YouTube homework in one place.
+      </p>
+      <div class="hero-buttons animate__animated animate__fadeInUp">
+        <a href="" class="btn btn-primary btn-lg">
+          <i class="fas fa-chalkboard"></i>
+          <span data-en="Board Photos" data-ar="صور السبورة">Board Photos</span>
+        </a>
+        <a href="" class="btn btn-outline btn-lg">
+          <i class="fab fa-youtube"></i>
+          <span data-en="YouTube Homework" data-ar="واجب اليوتيوب">YouTube Homework</span>
+        </a>
+      </div>
+      <div class="contact-strip animate__animated animate__fadeInUp">
+        <a class="contact-chip" href="https://wa.me/201101648211" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-whatsapp"></i>
+          <span>+20 11 01648211</span>
+        </a>
+        <a class="contact-chip" href="https://www.facebook.com/share/g/17wSbyiWJJ/" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-facebook-f"></i>
+          <span data-en="Facebook Group" data-ar="جروب فيسبوك">Facebook Group</span>
+        </a>
+        <span class="contact-chip">
+          <i class="fas fa-leaf"></i>
+          <span data-en="Biology for secondary students" data-ar="الأحياء للمرحلة الثانوية">Biology for secondary students</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-en="Why Study With Us?" data-ar="لماذا تدرس معنا؟">Why Study With Us?</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-brain"></i></div>
+          <h3 data-en="Simple Explanations" data-ar="شرح مبسط">Simple Explanations</h3>
+          <p data-en="Biology ideas are broken down step by step so students can understand and remember them easily." data-ar="تُشرح الأفكار خطوة بخطوة حتى يفهمها الطالب بسهولة ويثبتها في ذاكرته.">Biology ideas are broken down step by step.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:linear-gradient(135deg, var(--secondary), #3ddc97);"><i class="fas fa-chalkboard"></i></div>
+          <h3 data-en="Board Photos" data-ar="صور السبورة">Board Photos</h3>
+          <p data-en="Upload your lesson chalkboard photos and notes through the drive links section." data-ar="ارفع صور السبورة والملاحظات من خلال قسم روابط الدرايف.">Upload your lesson chalkboard photos and notes.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:linear-gradient(135deg, var(--accent), #0ea5e9);"><i class="fab fa-youtube"></i></div>
+          <h3 data-en="YouTube Homework" data-ar="واجب اليوتيوب">YouTube Homework</h3>
+          <p data-en="Homework and revision videos can send students directly to the teacher's YouTube channel." data-ar="يمكن أن تنقل فيديوهات الواجب والمراجعة الطالب مباشرة إلى قناة اليوتيوب الخاصة بالدكتور.">Homework and revision videos can send students directly to the teacher's YouTube channel.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:linear-gradient(135deg, #f59e0b, #f97316);"><i class="fas fa-comments"></i></div>
+          <h3 data-en="Direct Contact" data-ar="تواصل مباشر">Direct Contact</h3>
+          <p data-en="WhatsApp and Facebook are ready so students can ask questions and follow updates instantly." data-ar="الواتساب والفيسبوك جاهزان ليستطيع الطالب طرح الأسئلة ومتابعة التحديثات فورًا.">WhatsApp and Facebook are ready for instant updates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Access -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="info-banner">
+        <div>
+          <strong data-en="Start here" data-ar="ابدأ من هنا">Start here</strong>
+          <span data-en="Use the buttons above and the contact links below to reach the teacher quickly." data-ar="استخدم الأزرار بالأعلى وروابط التواصل بالأسفل للوصول إلى الدكتور بسرعة.">Use the buttons above and the contact links below to reach the teacher quickly.</span>
+        </div>
+        <a class="channel-link" href="https://wa.me/201101648211" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i><span data-en="Chat on WhatsApp" data-ar="مراسلة واتساب">Chat on WhatsApp</span></a>
+      </div>
+      <div class="quick-grid" style="margin-top:24px;">
+        <a href="https://www.facebook.com/share/g/17wSbyiWJJ/" target="_blank" rel="noopener noreferrer" class="quick-card">
+          <div class="quick-icon" style="background:linear-gradient(135deg, #60a5fa, #2563eb);"><i class="fab fa-facebook-f"></i></div>
+          <h3 data-en="Facebook Group" data-ar="جروب فيسبوك">Facebook Group</h3>
+          <p data-en="Follow announcements and class updates" data-ar="تابع الإعلانات وتحديثات الحصة">Follow announcements and class updates.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number" data-count="1200">0</div>
+          <div class="stat-label" data-en="Students Reached" data-ar="طالب متابع">Students Reached</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" data-count="12">0</div>
+          <div class="stat-label" data-en="Years Teaching" data-ar="سنوات تدريس">Years Teaching</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" data-count="4">0</div>
+          <div class="stat-label" data-en="Main Resources" data-ar="المصادر الأساسية">Main Resources</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" data-count="98">0</div>
+          <div class="stat-label" data-en="Success Rate" data-ar="نسبة النجاح">Success Rate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team section intentionally commented out for now.
+  <section class="team-section" id="team">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-en="Our Team" data-ar="فريقنا">Our Team</h2>
+        <div class="section-divider"></div>
+      </div>
+    </div>
+  </section>
+  -->
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3><i class="fas fa-dna"></i> <span data-en="Dr. Abdelazim Adel" data-ar="د/عبد العظيم عادل">د/عبد العظيم عادل</span></h3>
+          <p data-en="Biology Teacher - Clear lessons, board photos, and direct support" data-ar="مدرس أحياء - شرح واضح وصور سبورة ودعم مباشر">Biology Teacher - Clear lessons, board photos, and direct support</p>
+        </div>
+        <div class="footer-links">
+          <a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a>
+        </div>
+        <div class="footer-social">
+          <a href="https://wa.me/201101648211" class="social-link whatsapp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://www.facebook.com/share/g/17wSbyiWJJ/" class="social-link facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 د/عبد العظيم عادل. <span data-en="All rights reserved." data-ar="جميع الحقوق محفوظة.">All rights reserved.</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

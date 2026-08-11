@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل طالب - د/عبد العظيم عادل</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Poppins:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="loader">
+    <div class="loader-content">
+      <div class="atom-loader"><div class="electron"></div><div class="electron"></div><div class="electron"></div><div class="nucleus"></div></div>
+      <p data-en="Loading..." data-ar="جاري التحميل...">Loading...</p>
+    </div>
+  </div>
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo"><i class="fas fa-dna"></i><span data-en="Dr. Abdelazim Adel" data-ar="د/عبد العظيم عادل">د/عبد العظيم عادل</span></a>
+      <div style="margin-left:12px; font-weight:700; direction:rtl; color:var(--primary);">المرحلة الثانوية</div>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link" data-en="Home" data-ar="الرئيسية">Home</a>
+        <a href="index.html#about" class="nav-link" data-en="About" data-ar="من نحن">About</a>
+        <!-- <a href="index.html#team" class="nav-link" data-en="Team" data-ar="الفريق">Team</a> -->
+        <span class="nav-auth" id="navAuth"></span>
+      </div>
+      <div class="nav-actions">
+        <button class="lang-toggle" id="langToggle" onclick="toggleLanguage()"><i class="fas fa-globe"></i><span id="langText">عربي</span></button>
+        <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div>
+      <h1 data-en="Student Registration" data-ar="تسجيل الطالب">Student Registration</h1>
+      <p data-en="Register to access board photos, homework links, and class updates" data-ar="سجل للوصول إلى صور السبورة وروابط الواجب وتحديثات الحصة">Register to access board photos, homework links, and class updates</p>
+    </div>
+  </div>
+
+  <section class="form-section">
+    <div class="container">
+      <div class="form-card">
+        <div id="regAlert"></div>
+
+        <form id="registerForm" autocomplete="off">
+          <div class="form-group">
+            <label><i class="fas fa-id-badge"></i> <span data-en="Student Code" data-ar="كود الطالب">Student Code</span></label>
+            <div class="scan-code-wrapper">
+              <input type="text" class="form-control" id="studentCode" readonly placeholder="Scan barcode below / امسح الباركود" required style="background: rgba(255,255,255,0.03); cursor: not-allowed;">
+              <div class="scanner-controls">
+                <button type="button" class="btn btn-outline" id="startScanBtn"><i class="fas fa-barcode"></i> <span data-en="Scan Barcode" data-ar="مسح الباركود">Scan Barcode</span></button>
+                <button type="button" class="btn btn-danger" id="stopScanBtn" style="display:none;"><i class="fas fa-stop"></i> <span data-en="Stop" data-ar="إيقاف">Stop</span></button>
+              </div>
+              <div id="scannerArea" style="display:none; margin-top:10px; border-radius:12px; overflow:hidden; position:relative;"></div>
+              <small class="scan-hint" style="color: var(--primary); margin-top: 6px; display:block;"><i class="fas fa-info-circle"></i> <span data-en="You must scan the barcode to enter your code" data-ar="يجب مسح الباركود لإدخال الكود">You must scan the barcode to enter your code</span></small>
+            </div>
+            <div class="form-error" id="codeError" data-en="Please scan your barcode" data-ar="يرجى مسح الباركود">Please scan your barcode</div>
+          </div>
+
+          <div class="form-group">
+            <label><i class="fas fa-school"></i> <span data-en="Grade Level" data-ar="الصف الدراسي">Grade Level</span></label>
+            <select class="form-control" id="gradeLevel" required>
+              <option value="" disabled selected data-en="Select your grade" data-ar="اختر الصف">Select your grade / اختر الصف</option>
+              <option value="الصف الاول الثانوي">الصف الاول الثانوي</option>
+              <option value="الصف الثالث الثانوي">الصف الثالث الثانوي</option>
+            </select>
+            <div class="form-error" id="gradeError" data-en="Please select your grade" data-ar="يرجى اختيار الصف">Please select your grade</div>
+          </div>
+
+          <div class="form-group">
+            <label><i class="fas fa-user"></i> <span data-en="Full Name (Arabic, 4 parts)" data-ar="الاسم الرباعي بالعربي">Full Name (Arabic, 4 parts)</span></label>
+            <input type="text" class="form-control" id="studentName" placeholder="مثال: يامن ياسر حسن سيد" dir="rtl" required>
+            <small class="field-hint"><i class="fas fa-info-circle"></i> <span data-en="Enter your full name in Arabic (at least 4 parts)" data-ar="أدخل اسمك الرباعي باللغة العربية">Enter your full name in Arabic (at least 4 parts)</span></small>
+            <div class="form-error" id="nameError" data-en="Full Arabic name required (4 parts minimum)" data-ar="الاسم الرباعي بالعربي مطلوب">Full Arabic name required (4 parts minimum)</div>
+          </div>
+
+          <div class="form-group">
+            <label><i class="fas fa-phone"></i> <span data-en="Student Phone" data-ar="رقم الطالب">Student Phone</span></label>
+            <input type="tel" class="form-control" id="studentPhone" placeholder="01XXXXXXXXX" required>
+            <div class="form-error" id="phoneError" data-en="Valid Egyptian phone required (01XXXXXXXXX)" data-ar="رقم مصري صحيح مطلوب (01XXXXXXXXX)">Valid Egyptian phone required</div>
+          </div>
+
+          <div class="form-group">
+            <label><i class="fas fa-phone-alt"></i> <span data-en="Parent's Phone" data-ar="رقم ولي الأمر">Parent's Phone</span></label>
+            <input type="tel" class="form-control" id="parentPhone" placeholder="01XXXXXXXXX" required>
+            <div class="form-error" id="parentPhoneError" data-en="Valid parent phone required (01XXXXXXXXX)" data-ar="رقم ولي الأمر صحيح مطلوب (01XXXXXXXXX)">Valid parent phone required</div>
+          </div>
+
+          <div class="form-group">
+            <label><i class="fas fa-map-marker-alt"></i> <span data-en="Center" data-ar="السنتر">Center</span></label>
+            <select class="form-control" id="center" required>
+              <option value="" disabled selected data-en="Select your center" data-ar="اختر السنتر">Select your center / اختر السنتر</option>
+              <option value="إشراقة السادس">إشراقة السادس</option>
+              <option value="القمة حدائق اكتوبر">القمة حدائق اكتوبر</option>
+              <option value="شات جي بي تي دهشور">شات جي بي تي دهشور</option>
+              <option value="فيلا إشراقة حدائق اكتوبر">فيلا إشراقة حدائق اكتوبر</option>
+              <option value="الربوة">الربوة</option>
+              <option value="الرحمة المعادي">الرحمة المعادي</option>
+              <option value="المجد 1 دار السلام">المجد 1 دار السلام</option>
+              <option value="المجد 2 دار السلام">المجد 2 دار السلام</option>
+              <option value="فيوتشر العباسية">فيوتشر العباسية</option>
+              <option value="الاكاديميه حدائق القبة">الاكاديميه حدائق القبة</option>
+            </select>
+            <div class="form-error" id="centerError" data-en="Please select a center" data-ar="يرجى اختيار السنتر">Please select a center</div>
+          </div>
+
+          <div class="form-group">
+            <label><i class="fas fa-lock"></i> <span data-en="Password" data-ar="كلمة المرور">Password</span></label>
+            <input type="password" class="form-control" id="password" placeholder="Min 6 characters / 6 أحرف على الأقل" required>
+            <div class="form-error" id="passwordError" data-en="Password must be at least 6 characters" data-ar="كلمة المرور يجب أن تكون 6 أحرف على الأقل">Password must be at least 6 characters</div>
+          </div>
+
+          <div class="form-group">
+            <label><i class="fas fa-lock"></i> <span data-en="Confirm Password" data-ar="تأكيد كلمة المرور">Confirm Password</span></label>
+            <input type="password" class="form-control" id="confirmPassword" placeholder="Re-enter password / أعد إدخال كلمة المرور" required>
+            <div class="form-error" id="confirmError" data-en="Passwords do not match" data-ar="كلمتا المرور غير متطابقتين">Passwords do not match</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 10px;" id="submitBtn">
+            <i class="fas fa-user-plus"></i>
+            <span data-en="Register" data-ar="تسجيل">Register</span>
+          </button>
+        </form>
+
+        <div class="form-footer">
+          <p data-en="Already have an account?" data-ar="لديك حساب بالفعل؟">Already have an account?</p>
+          <a href="login.html" class="btn btn-outline" style="width: 100%;">
+            <i class="fas fa-sign-in-alt"></i>
+            <span data-en="Login" data-ar="دخول">Login</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3><i class="fas fa-dna"></i> <span data-en="Dr. Abdelazim Adel" data-ar="د/عبد العظيم عادل">د/عبد العظيم عادل</span></h3>
+          <p data-en="Biology Teacher - Clear lessons, board photos, and direct support" data-ar="مدرس أحياء - شرح واضح وصور سبورة ودعم مباشر">Biology Teacher - Clear lessons, board photos, and direct support</p>
+        </div>
+        <div class="footer-links">
+          <a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a>
+          <a href="sections.html" data-en="Board Photos" data-ar="صور السبورة">Board Photos</a>
+          <a href="homework.html" data-en="Homework" data-ar="الواجب">Homework</a>
+        </div>
+        <div class="footer-social">
+          <a href="https://wa.me/201101648211" class="social-link whatsapp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://www.facebook.com/share/g/17wSbyiWJJ/" class="social-link facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 د/عبد العظيم عادل. <span data-en="All rights reserved." data-ar="جميع الحقوق محفوظة.">All rights reserved.</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@ericblade/quagga2@1.8.4/dist/quagga.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

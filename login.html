@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول - د/عبد العظيم عادل</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Poppins:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="loader">
+    <div class="loader-content">
+      <div class="atom-loader"><div class="electron"></div><div class="electron"></div><div class="electron"></div><div class="nucleus"></div></div>
+      <p data-en="Loading..." data-ar="جاري التحميل...">Loading...</p>
+    </div>
+  </div>
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo"><i class="fas fa-dna"></i><span data-en="Dr. Abdelazim Adel" data-ar="د/عبد العظيم عادل">د/عبد العظيم عادل</span></a>
+      <div style="margin-left:12px; font-weight:700; direction:rtl; color:var(--primary);">المرحلة الثانوية</div>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link" data-en="Home" data-ar="الرئيسية">Home</a>
+        <a href="index.html#about" class="nav-link" data-en="About" data-ar="من نحن">About</a>
+        <!-- <a href="index.html#team" class="nav-link" data-en="Team" data-ar="الفريق">Team</a> -->
+        <span class="nav-auth" id="navAuth"></span>
+      </div>
+      <div class="nav-actions">
+        <button class="lang-toggle" id="langToggle" onclick="toggleLanguage()"><i class="fas fa-globe"></i><span id="langText">عربي</span></button>
+        <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div>
+      <h1 data-en="Student Login" data-ar="تسجيل الدخول">Student Login</h1>
+      <p data-en="Login to access board photos, homework, and class updates" data-ar="سجل دخولك للوصول إلى صور السبورة والواجب وتحديثات الحصة">Login to access board photos, homework, and class updates</p>
+    </div>
+  </div>
+
+  <section class="form-section">
+    <div class="container">
+      <div class="form-card" style="max-width: 500px;">
+        <div id="formAlert" style="display:none;"></div>
+
+        <form id="loginForm" autocomplete="off">
+          <div class="form-group">
+            <label><i class="fas fa-id-badge"></i> <span data-en="Student Code" data-ar="كود الطالب">Student Code</span></label>
+            <input type="text" class="form-control" id="loginCode" name="loginCode" placeholder="Enter your student code / أدخل كود الطالب" required>
+            <div class="form-error" id="codeError" data-en="Student code is required" data-ar="كود الطالب مطلوب">Student code is required</div>
+          </div>
+
+          <div class="form-group">
+            <label><i class="fas fa-lock"></i> <span data-en="Password" data-ar="كلمة المرور">Password</span></label>
+            <div style="position: relative;">
+              <input type="password" class="form-control" id="loginPassword" name="loginPassword" placeholder="Enter your password / أدخل كلمة المرور" required style="padding-right: 50px;">
+              <button type="button" class="password-eye" onclick="togglePasswordVisibility('loginPassword', this)"><i class="fas fa-eye"></i></button>
+            </div>
+            <div class="form-error" id="passwordError" data-en="Password is required" data-ar="كلمة المرور مطلوبة">Password is required</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 10px;" id="loginBtn">
+            <i class="fas fa-sign-in-alt"></i>
+            <span data-en="Login" data-ar="دخول">Login</span>
+          </button>
+        </form>
+
+        <div class="form-footer">
+          <p data-en="Don't have an account?" data-ar="ليس لديك حساب؟">Don't have an account?</p>
+          <a href="register.html" class="btn btn-outline" style="width: 100%;">
+            <i class="fas fa-user-plus"></i>
+            <span data-en="Register Now" data-ar="سجل الآن">Register Now</span>
+          </a>
+          <p style="margin-top:8px; text-align:center;"><a href="#" id="forgotLink" data-en="Forgot password?" data-ar="هل نسيت كلمة المرور؟">Forgot password?</a></p>
+
+          <div id="forgotModal" class="modal" style="display:none;">
+            <div class="modal-content">
+              <h3 data-en="Forgot Password" data-ar="نسيت كلمة المرور">Forgot Password</h3>
+              <p data-en="Enter your student code and phones to verify your identity." data-ar="أدخل كود الطالب وأرقام الهواتف للتحقق">Enter your student code and phones to verify your identity.</p>
+              <input type="text" id="forgotCode" class="form-control" placeholder="Student code / كود الطالب" style="margin-top:8px;">
+              <input type="text" id="forgotPhone" class="form-control" placeholder="Your phone (e.g. 010...)" style="margin-top:8px;">
+              <input type="text" id="forgotParentPhone" class="form-control" placeholder="Parent phone (e.g. 010...)" style="margin-top:8px;">
+              <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:10px;">
+                <button id="forgotCancel" class="btn btn-outline">Cancel</button>
+                <button id="forgotSubmit" class="btn btn-primary">Find Password</button>
+              </div>
+              <div id="forgotResult" style="margin-top:12px; color:var(--text-muted);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3><i class="fas fa-dna"></i> <span data-en="Dr. Abdelazim Adel" data-ar="د/عبد العظيم عادل">د/عبد العظيم عادل</span></h3>
+          <p data-en="Biology Teacher - Clear lessons, board photos, and direct support" data-ar="مدرس أحياء - شرح واضح وصور سبورة ودعم مباشر">Biology Teacher - Clear lessons, board photos, and direct support</p>
+        </div>
+        <div class="footer-links">
+          <a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a>
+          <a href="sections.html" data-en="Board Photos" data-ar="صور السبورة">Board Photos</a>
+          <a href="homework.html" data-en="Homework" data-ar="الواجب">Homework</a>
+        </div>
+        <div class="footer-social">
+          <a href="https://wa.me/201101648211" class="social-link whatsapp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://www.facebook.com/share/g/17wSbyiWJJ/" class="social-link facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 د/عبد العظيم عادل. <span data-en="All rights reserved." data-ar="جميع الحقوق محفوظة.">All rights reserved.</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

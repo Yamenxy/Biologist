@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الملف الشخصي - د/عبد العظيم عادل</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Poppins:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>if(!localStorage.getItem('loggedInUser'))window.location.replace('register.html');</script>
+</head>
+<body>
+  <div id="loader">
+    <div class="loader-content">
+      <div class="atom-loader"><div class="electron"></div><div class="electron"></div><div class="electron"></div><div class="nucleus"></div></div>
+      <p data-en="Loading..." data-ar="جاري التحميل...">Loading...</p>
+    </div>
+  </div>
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo"><i class="fas fa-dna"></i><span data-en="Dr. Abdelazim Adel" data-ar="د/عبد العظيم عادل">د/عبد العظيم عادل</span></a>
+      <div style="margin-left:12px; font-weight:700; direction:rtl; color:var(--primary);">المرحلة الثانوية</div>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link" data-en="Home" data-ar="الرئيسية">Home</a>
+        <a href="index.html#about" class="nav-link" data-en="About" data-ar="من نحن">About</a>
+        <!-- <a href="index.html#team" class="nav-link" data-en="Team" data-ar="الفريق">Team</a> -->
+        <span class="nav-auth" id="navAuth"></span>
+      </div>
+      <div class="nav-actions">
+        <button class="lang-toggle" id="langToggle" onclick="toggleLanguage()"><i class="fas fa-globe"></i><span id="langText">عربي</span></button>
+        <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div>
+      <h1 data-en="My Profile" data-ar="ملفي الشخصي">My Profile</h1>
+      <p data-en="View your account information" data-ar="عرض معلومات حسابك">View your account information</p>
+    </div>
+  </div>
+
+  <section class="form-section">
+    <div class="container">
+      <div class="profile-card" id="profileCard">
+        <div class="profile-avatar">
+          <div class="avatar-circle"><i class="fas fa-user-graduate"></i></div>
+          <h2 id="profileName">-</h2>
+          <span class="profile-code" id="profileCode">-</span>
+        </div>
+
+        <div class="profile-info-grid">
+          <div class="profile-info-item"><div class="info-icon"><i class="fas fa-id-badge"></i></div><div class="info-content"><span class="info-label" data-en="Student Code" data-ar="كود الطالب">Student Code</span><span class="info-value" id="infoCode">-</span></div></div>
+          <div class="profile-info-item"><div class="info-icon"><i class="fas fa-user"></i></div><div class="info-content"><span class="info-label" data-en="Full Name" data-ar="الاسم بالكامل">Full Name</span><span class="info-value" id="infoName">-</span></div></div>
+          <div class="profile-info-item"><div class="info-icon"><i class="fas fa-phone"></i></div><div class="info-content"><span class="info-label" data-en="Phone Number" data-ar="رقم الهاتف">Phone Number</span><span class="info-value" id="infoPhone">-</span></div></div>
+          <div class="profile-info-item"><div class="info-icon"><i class="fas fa-phone-alt"></i></div><div class="info-content"><span class="info-label" data-en="Parent's Phone" data-ar="رقم ولي الأمر">Parent's Phone</span><span class="info-value" id="infoParentPhone">-</span></div></div>
+          <div class="profile-info-item"><div class="info-icon"><i class="fas fa-map-marker-alt"></i></div><div class="info-content"><span class="info-label" data-en="Center" data-ar="السنتر">Center</span><span class="info-value" id="infoCenter">-</span></div></div>
+          <div class="profile-info-item"><div class="info-icon"><i class="fas fa-calendar-alt"></i></div><div class="info-content"><span class="info-label" data-en="Registered On" data-ar="تاريخ التسجيل">Registered On</span><span class="info-value" id="infoDate">-</span></div></div>
+        </div>
+
+        <div class="profile-actions">
+          <a href="" class="btn btn-outline"><i class="fas fa-images"></i><span data-en="Board Photos" data-ar="صور السبورة">Board Photos</span></a>
+          <a href="" class="btn btn-primary"><i class="fab fa-youtube"></i><span data-en="Homework" data-ar="الواجب">Homework</span></a>
+          <button class="btn btn-danger" onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i><span data-en="Logout" data-ar="تسجيل الخروج">Logout</span></button>
+        </div>
+      </div>
+
+      <div class="stats-grid" style="margin-top:24px;">
+        <div class="stat-card">
+          <div class="stat-label" data-en="Attendance" data-ar="الحضور">Attendance</div>
+          <div id="attendanceList" style="display:flex; flex-direction:column; gap:8px; margin-top:12px; color:var(--text);"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label" data-en="Grades" data-ar="الدرجات">Grades</div>
+          <div id="gradesList" style="display:flex; flex-direction:column; gap:8px; margin-top:12px; color:var(--text);"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3><i class="fas fa-dna"></i> <span data-en="Dr. Abdelazim Adel" data-ar="د/عبد العظيم عادل">د/عبد العظيم عادل</span></h3>
+          <p data-en="Biology Teacher - Clear lessons, board photos, and direct support" data-ar="مدرس أحياء - شرح واضح وصور سبورة ودعم مباشر">Biology Teacher - Clear lessons, board photos, and direct support</p>
+        </div>
+        <div class="footer-links">
+          <a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a>
+          <a href="sections.html" data-en="Board Photos" data-ar="صور السبورة">Board Photos</a>
+          <a href="homework.html" data-en="Homework" data-ar="الواجب">Homework</a>
+        </div>
+        <div class="footer-social">
+          <a href="https://wa.me/201101648211" class="social-link whatsapp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://www.facebook.com/share/g/17wSbyiWJJ/" class="social-link facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 د/عبد العظيم عادل. <span data-en="All rights reserved." data-ar="جميع الحقوق محفوظة.">All rights reserved.</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    const REGISTER_API = 'https://script.google.com/macros/s/AKfycbw6nis1C5kB53jOtyoZ27cnCYBmpguihlzygl2xvpZay05lkctdWxJikJXAXSELhH0T/exec';
+
+    function normalizeProfileList(items, type) {
+      if (!Array.isArray(items)) return [];
+
+      return items.filter(item => {
+        if (!item) return false;
+
+        if (type === 'attendance') {
+          const text = item.value ?? item.name ?? '';
+          const present = item.present === true || item.present === 'true';
+          return String(text).trim() !== '' || present;
+        }
+
+        if (type === 'grade') {
+          const score = item.score ?? item.value ?? '';
+          return String(score).trim() !== '';
+        }
+
+        return false;
+      });
+    }
+
+    function renderAttendanceList(attendance) {
+      const container = document.getElementById('attendanceList');
+      if (!container) return;
+
+      const validAttendance = normalizeProfileList(attendance, 'attendance');
+
+      if (validAttendance.length === 0) {
+        container.innerHTML = '<div class="alert alert-info"><i class="fas fa-info-circle"></i> <span data-en="No attendance data yet" data-ar="لا يوجد حضور حتى الآن">No attendance data yet</span></div>';
+        return;
+      }
+
+      container.innerHTML = validAttendance.map(item => {
+        const isPresent = item.present === true || item.present === 'true';
+        return `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:10px 12px; background: rgba(255,255,255,0.02);">
+            <span>${item.name || 'Attendance'}</span>
+            <span style="color:${isPresent ? 'var(--success)' : 'var(--error)'}; font-weight:700;">
+              ${isPresent ? 'حاضر' : 'غائب'}
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderGradesList(quizzes) {
+      const container = document.getElementById('gradesList');
+      if (!container) return;
+
+      const validGrades = normalizeProfileList(quizzes, 'grade');
+
+      if (validGrades.length === 0) {
+        container.innerHTML = '<div class="alert alert-info"><i class="fas fa-info-circle"></i> <span data-en="No grades yet" data-ar="لا توجد درجات حتى الآن">No grades yet</span></div>';
+        return;
+      }
+
+      container.innerHTML = validGrades.map(item => `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:10px 12px; background: rgba(255,255,255,0.02);">
+          <span>${item.name || 'Exam'}</span>
+          <strong>${item.score !== '' && item.score !== undefined ? item.score : '-'}</strong>
+        </div>
+      `).join('');
+    }
+
+    async function loadStudentData(code) {
+      if (!code) return;
+
+      try {
+        const response = await fetch(`${REGISTER_API}?action=getStudentData&code=${encodeURIComponent(code)}`);
+        const data = await response.json();
+
+        if (data.status === 'success') {
+          renderAttendanceList(data.attendance || []);
+          renderGradesList(data.quizzes || []);
+        } else {
+          renderAttendanceList([]);
+          renderGradesList([]);
+        }
+      } catch (err) {
+        console.error('Profile data fetch failed:', err);
+        renderAttendanceList([]);
+        renderGradesList([]);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = getLoggedInUser();
+      if (!user) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      document.getElementById('profileName').textContent = user.studentName || '-';
+      document.getElementById('profileCode').textContent = user.studentCode || '-';
+      document.getElementById('infoCode').textContent = user.studentCode || '-';
+      document.getElementById('infoName').textContent = user.studentName || '-';
+      document.getElementById('infoPhone').textContent = user.studentPhone || user.phone || '-';
+      document.getElementById('infoParentPhone').textContent = user.parentPhone || '-';
+      document.getElementById('infoCenter').textContent = user.center || '-';
+
+      if (user.timestamp) {
+        const date = new Date(user.timestamp);
+        document.getElementById('infoDate').textContent = date.toLocaleDateString('en-GB');
+      }
+
+      loadStudentData(user.studentCode || user.code || '');
+    });
+  </script>
+</body>
+</html>
