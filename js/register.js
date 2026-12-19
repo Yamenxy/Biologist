@@ -15,14 +15,32 @@ document.addEventListener('DOMContentLoaded', () => {
     return;
   }
 
-  // Allow manual student code entry
-  const codeInput = document.getElementById('studentCode');
+  // Enable manual student code entry
+const codeInput = document.getElementById('studentCode');
 
-  if (codeInput) {
-    codeInput.addEventListener('input', () => {
-      codeInput.value = codeInput.value.replace(/\D/g, '').slice(0, 5);
+if (codeInput) {
+
+    // Allow the user to type the code manually
+    codeInput.removeAttribute('readonly');
+    codeInput.removeAttribute('disabled');
+
+    codeInput.addEventListener('input', function () {
+
+        // Allow numbers only, maximum 5 digits
+        this.value = this.value.replace(/[^0-9]/g, '').slice(0, 5);
+
     });
-  }
+
+    // Prevent accidental spaces
+    codeInput.addEventListener('keydown', function (e) {
+
+        if (e.key === ' ') {
+            e.preventDefault();
+        }
+
+    });
+
+}
 
   // Scanner buttons
   const startBtn = document.getElementById('startScanBtn');
