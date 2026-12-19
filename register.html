@@ -82,17 +82,19 @@
 
             <div class="scan-code-wrapper">
 
-              <input
-                type="text"
-                class="form-control"
-                id="studentCode"
-                placeholder="Enter your code / أدخل الكود"
-                required
-                autocomplete="off"
-                inputmode="numeric"
-                maxlength="5"
-                style="background: rgba(255,255,255,0.03);"
-              >
+<input
+    type="text"
+    class="form-control"
+    id="studentCode"
+    name="studentCode"
+    placeholder="Enter your code / أدخل الكود"
+    required
+    autocomplete="off"
+    inputmode="numeric"
+    maxlength="5"
+    pattern="[0-9]{5}"
+    style="background: rgba(255,255,255,0.03);"
+>
 
               <div class="scanner-controls">
 
